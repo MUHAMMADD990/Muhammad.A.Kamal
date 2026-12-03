@@ -1224,6 +1224,97 @@
         font-weight: 700;
       }
 
+      .articles-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+        margin-top: 32px;
+      }
+
+      .article-card {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 1.7rem;
+        background: var(--card);
+        box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12);
+      }
+
+      .article-card summary {
+        cursor: pointer;
+        list-style: none;
+      }
+
+      .article-card summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .article-card summary:focus-visible {
+        outline: 2px solid var(--primary-2);
+        outline-offset: -3px;
+      }
+
+      .article-card summary img {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+      }
+
+      .article-preview {
+        padding: 24px;
+      }
+
+      .article-category {
+        display: inline-block;
+        border-radius: 999px;
+        padding: 6px 10px;
+        background: var(--accent-soft);
+        color: var(--primary-2);
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .article-preview h3 {
+        margin-top: 16px;
+        font-size: clamp(1.25rem, 2vw, 1.65rem);
+        line-height: 1.5;
+      }
+
+      .article-preview p {
+        margin-top: 12px;
+        color: var(--muted);
+        line-height: 1.8;
+        font-size: 14px;
+      }
+
+      .article-read-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 18px;
+        color: var(--primary-2);
+        font-weight: 700;
+      }
+
+      .article-content {
+        display: grid;
+        gap: 14px;
+        padding: 0 24px 24px;
+        color: var(--muted);
+      }
+
+      .article-content p {
+        margin: 0;
+        line-height: 1.95;
+      }
+
+      .article-content ul {
+        display: grid;
+        gap: 8px;
+        margin: 0;
+        padding-inline-start: 24px;
+        line-height: 1.85;
+      }
+
       .process-bg {
         background: #141116;
       }
@@ -1571,6 +1662,10 @@
         letter-spacing: 0.04em;
       }
 
+      [dir="rtl"] .article-category {
+        letter-spacing: 0.04em;
+      }
+
       [dir="rtl"] .experience-timeline {
         padding-right: 20px;
         padding-left: 0;
@@ -1673,6 +1768,7 @@
           <a href="#videos">Videos</a>
           <a href="#experience">Experience</a>
           <a href="#certifications">Certifications</a>
+          <a href="#articles">Articles</a>
           <a href="#contact">Contact</a>
           <button class="btn language-toggle" id="language-toggle" type="button" aria-label="Switch to Arabic">العربية</button>
           <button class="btn btn-primary nav-cv-request" type="button" data-open-cv-dialog>Request CV</button>
@@ -2446,6 +2542,335 @@ G1 X83.545 Z118.5 F.2</pre>
           </div>
         </div>
       </section>
+
+      <section id="articles">
+        <div class="container">
+          <div class="section-tag">Articles &amp; Writing</div>
+          <h2 class="section-header">Lessons and reflections from real production work.</h2>
+          <p class="lead-copy">Practical reflections on CNC machining, manufacturing, and the decisions we make at work.</p>
+
+          <div class="articles-grid">
+            <details class="article-card" lang="ar" dir="rtl">
+              <summary>
+                <img
+                  src="public/articles/micro-pause-cnc.jpg"
+                  alt="لقطة لجزء متضرر على ماكينة CNC"
+                  loading="lazy"
+                />
+                <div class="article-preview">
+                  <span class="article-category">Manufacturing mindset</span>
+                  <h3>كام مرة عملت حاجة غلط في الشغل… ووقفت ثواني بس ورجعت عدلتها؟</h3>
+                  <p>وقفة قصيرة قبل الخطوات الحساسة ممكن تمنع غلطة مكلفة. تأملات عن الـMicro-Pause والتركيز في التصنيع.</p>
+                  <span class="article-read-link">Read the article <span aria-hidden="true">↗</span></span>
+                </div>
+              </summary>
+              <div class="article-content">
+                <p>كام مرة عملت حاجة غلط في الشغل… ووقفت ثواني بس ورجعت عدلتها؟</p>
+                <p>مش قصدي غلطة كبيرة ممكن تكون كتبت قيمة غلط او اختارت Tool غلط او حطيت Offset غلط او حتي بعت File مش هو المطلوب.</p>
+                <p>أو بدأت تعمل خطوة، وبعد أول كام ثانية حسيت إن في حاجة مش مظبوطة.</p>
+                <p>وقفت…<br />راجعت…<br />واكتشفت إنك كنت بتعمل كارثة حرفيا.</p>
+                <p>الموضوع ده حصل معايا أكتر من مرة، واكيد مع كل حد شغال ف مجال بيتطلب منه سرعه و دقه وبدأت ألاحظ إن في فرق كبير بين إنك تكون عارف تعمل الشغل وإنك تكون مركز فعلًا وإنت بتعمله.</p>
+                <p>لأن أغلب أخطاء الشغل مش بتحصل علشان الشخص مش فاهم.</p>
+                <p>أحيانًا بتحصل بسبب الـRoutine.</p>
+                <p>إنت عملت نفس الحاجة عشرات أو مئات المرات، فالمخ بيبدأ يتوقع الخطوة الجاية بدل ما يراجعها فعليًا.</p>
+                <p>فتلاقي إيدك سبقت تفكيرك.</p>
+                <p>تعمل الخطوة…<br />وبعدها بثانيتين تقول:<br />ايه دا … أنا عملت إيه؟</p>
+                <p>وهنا بدأت أفهم أهمية حاجة بسيطة جدًا و هي الـMicro-Pause</p>
+                <p>إنك تعمل وقفة قصيرة جدًا قبل القرارات اللي ممكن يكون ثمن الغلطة فيها كبير.</p>
+                <p>مش محتاج توقف شغلك كل شوية.</p>
+                <p>لكن قبل ما تعمل حاجة زي:</p>
+                <ul>
+                  <li>Cycle Start.</li>
+                  <li>تعديل Offset.</li>
+                  <li>تشغيل Tool جديد.</li>
+                  <li>تغيير Cutting Parameter.</li>
+                  <li>اعتماد Drawing.</li>
+                  <li>تبعت NC Code للإنتاج.</li>
+                  <li>أو حتى اتخاذ قرار وإنت مستعجل.</li>
+                </ul>
+                <p>خد ثانيتين.<br />راجع أنت بتعمل إيه وليه.</p>
+                <p>الثانيتين دول ممكن يوفروا عليك:</p>
+                <ul>
+                  <li>Tool مكسورة.</li>
+                  <li>Part بقا سكراب.</li>
+                  <li>ساعات شغل ضاعت.</li>
+                  <li>Rework.</li>
+                  <li>أو حتى مشكلة أكبر في الماكينة.</li>
+                </ul>
+                <p>والغريب إننا ساعات بنعتبر إن السرعة في الشغل معناها إنك تخلص أسرع لكن في الـManufacturing تحديدًا مش كل سرعة تعتبر Productivity.</p>
+                <p>لأنك لو خلصت العملية في ساعة…<br />وبعدها ضيعت 3 ساعات في إصلاح غلطة كان ممكن تمنعها بثانيتين…<br />إنت كنت سريع في التنفيذ، لكن مش Efficient.</p>
+                <p>الخبرة مش بس إنك تعرف تعمل الحاجة بسرعة الخبرة هي إنك تعرف إمتى تبطّل السرعة.</p>
+                <p>والـFocus مش معناه إنك عمرك ما تغلط لكن إنك تدي لنفسك فرصة تكتشف الغلطه فين.</p>
+                <p>قبل ما الماكينة تكتشفها بدالك.</p>
+              </div>
+            </details>
+
+            <details class="article-card" lang="ar" dir="rtl">
+              <summary>
+                <img
+                  src="public/articles/manufacturing-context.jpg"
+                  alt="كتاب عن أساسيات التشغيل بجانب رسومات هندسية"
+                  loading="lazy"
+                />
+                <div class="article-preview">
+                  <span class="article-category">Manufacturing mindset</span>
+                  <h3>ليه أحيانًا تطبيق القاعدة الصح… يكون هو القرار الغلط؟</h3>
+                  <p>الخبرة مش معناها كسر القواعد؛ لكنها فهم السياق والظروف اللي بتغيّر طريقة تطبيقها.</p>
+                  <span class="article-read-link">Read the article <span aria-hidden="true">↗</span></span>
+                </div>
+              </summary>
+              <div class="article-content">
+                <p>ليه أحيانًا تطبيق القاعدة الصح… يكون هو القرار الغلط؟</p>
+                <p>العلم بيدينا أفضل قرار في الظروف المثالية.</p>
+                <p>ومع الوقت، ومع تنوع الـParts، واختلاف مدارس العمل، والقطاعات اللي اشتغلت فيها، بدأت أفهم إن الخبرة مش معناها إنك تكسر القواعد اللي اتعلمتها.</p>
+                <p>بالعكس…</p>
+                <p>الخبرة الحقيقية إنك تفهم القاعدة لدرجة إنك تعرف إمتى وليه تطبيقها حرفيًا ممكن يسبب مشكلة.</p>
+                <p>خصوصًا في الـManufacturing، القرار نادرًا ما بيكون مبني على عامل واحد.</p>
+                <p>ممكن يكون عندك Principle واضح، لكن في نفس الوقت عندك ظروف تشغيل، وقت، Resources، Risk، Machine Condition، Tooling… وكل عامل منهم ممكن يغيّر شكل القرار تماماً.</p>
+                <p>وده مش معناه إن العلم غلط،<br />ولا إن الخبرة أهم من الدراسة.</p>
+                <p>لكن معناه إن تطبيق العلم نفسه محتاج فهم للـContext والـSequence ككل.</p>
+                <p>وده خلاني مع الوقت أقل اهتمامًا بسؤال:</p>
+                <p>“إيه القرار الصح؟”</p>
+                <p>وأكتر اهتمامًا بسؤال:</p>
+                <p>“إيه القرار الصح في الظروف دي؟”</p>
+                <p>يمكن دي واحدة من الحاجات اللي بتخلي تراكم الخبرة مهم.</p>
+                <p>مش لأنها بتخليك تعرف قواعد أكتر…</p>
+                <p>لكن لأنها بتخليك تشوف الصورة الكاملة قبل ما تقرر:</p>
+                <p>هل أطبق القاعدة 100%؟<br />ولا الظروف محتاجة إنّي أتعامل معاها بشكل مختلف؟</p>
+              </div>
+            </details>
+
+            <details class="article-card" lang="ar" dir="rtl">
+              <summary>
+                <img
+                  src="public/articles/simulation-verification.jpg"
+                  alt="أداة وقطعة تشغيل داخل ماكينة متعددة المحاور"
+                  loading="lazy"
+                />
+                <div class="article-preview">
+                  <span class="article-category">Manufacturing mindset</span>
+                  <h3>الـSimulation تمام و الـToolpath Safe فجأه العده خبطت؟</h3>
+                  <p>الـSimulation بتتحقق من النموذج اللي اتبنى لها؛ دقة تمثيل الماكينة والأدوات والـPost Processor أساسية.</p>
+                  <span class="article-read-link">Read the article <span aria-hidden="true">↗</span></span>
+                </div>
+              </summary>
+              <div class="article-content">
+                <p>الـSimulation تمام و الـToolpath Safe فجأه العده خبطت؟</p>
+                <p>حابب أشارك معاكم نقطة مهمة جدًا في الـCAM Programming وناس كتير بتكتشفها بعد أول Collision حقيقي على الماكينة.</p>
+                <p>الـSimulation مفيهاش Collision الـToolpath شكله سليم.</p>
+                <p>الـProgram اتعمل له Verification كل حاجة Green.</p>
+                <p>و فجأه على الماكينة Collision.</p>
+                <p>طيب حصل إيه؟</p>
+                <p>هل الـCAM غلط؟</p>
+                <p>مش لازم</p>
+                <p>المشكلة إننا ساعات بنتعامل مع الـSimulation كأنها نسخة طبق الأصل من الماكينة الحقيقية وده مش دايمًا صحيح الـSimulation في الأساس بتختبر الـToolpath بناءً على الـData والـMachine Model اللي إنت مديه لها.</p>
+                <p>يعني لو الـModel ناقص أو الـTooling مش متعرف صح، أو الـMachine Kinematics مش صح بشكل دقيق فالـSimulation ممكن تقولك إن كل حاجة تمام بس اللي علب الواقع مختلف.</p>
+                <p>وأهم نقطة هنا:</p>
+                <p><strong>Toolpath Simulation ≠ Machine Simulation</strong></p>
+                <p>في الـToolpath Simulation إنت غالبًا بتتأكد إن حركة الأداة بالنسبة للـGeometry مفيهاش مشكلة واضحة.</p>
+                <p>لكن في الـMachine Simulation، الموضوع أعمق.</p>
+                <p>إنت محتاج تمثل سلوك الماكينة نفسها:</p>
+                <ul>
+                  <li>الـMachine Kinematics.</li>
+                  <li>الـSpindle.</li>
+                  <li>الـTurret أو Tool Holder.</li>
+                  <li>الـTool Assembly.</li>
+                  <li>الـFixture.</li>
+                  <li>الـMachine Limits.</li>
+                  <li>الـRotary Axes.</li>
+                  <li>الـPost Processor.</li>
+                </ul>
+                <p>ودي نقطة مهمة جدًا خصوصًا في الـ4 و5 Axis Machining لأن حركة الـTool نفسها مش هي الحاجة الوحيدة اللي ممكن تعمل Collision.</p>
+                <p>ممكن الـToolpath يكون صح لكن دوران الـRotary Axis أو حركة الـMachine Components تعمل Collision مع الـFixture أو الـWorkpiece.</p>
+                <p>وفي نقطة تانية ناس كتير بتغفل عنها:</p>
+                <p>الـTool اللي في الـSimulation هو هو نفسه الـTool اللي على الماكينة؟</p>
+                <p>لو إنت عامل Simulation على Tool Length معين وبعدها الـTool الحقيقي Stick-out بتاعه أكبر الـSimulation مش هتعرف إن في جزء إضافي من الـTool موجود أصلًا.</p>
+                <p>نفس الكلام بالنسبة للـHolder والـFixture.</p>
+                <p>يعني ببساطة:</p>
+                <p><strong>Garbage In → Garbage Out</strong></p>
+                <p>لو الـMachine Model أو Tooling Data مش مظبوطين، متتوقعش إن الـSimulation تديك نتيجة واقعية 100%.</p>
+                <p>والـPost Processor هنا جزء أساسي من الموضوع لأن الـCAM مش بيطلع مجرد Toolpath وخلاص.</p>
+                <p>هو بيطلع Machine Code لازم يكون متوافق مع الـController والـMachine Kinematics وطريقة تشغيل الماكينة.</p>
+                <p>وده سبب إن نفس الـToolpath في برنامج CAM ممكن ينتج عنه G-code مختلف تمامًا لما تغير الـMachine أو الـPost Processor.</p>
+                <p>علشان كدا الـSimulation مش المفروض تكون آخر خطوة قبل ما تدوس Cycle Start.</p>
+                <p>هي واحدة من طبقات الـVerification الكتيره اللي بنتاكد بيها قبل التشغيل الفعلي والـCNC Programmer الشاطر مش بس اللي يعرف يعمل Toolpath مفيهوش Collision.</p>
+                <p>لكن اللي فاهم:</p>
+                <p>Toolpath + Machine + Tooling + Post Processor + Real Manufacturing Conditions</p>
+                <p>لأن في الآخر الـSimulation بتشوف الـModel اللي إنت مديه لها، لكن الماكينة هتتعامل مع اللي موجود فعلا جواها.</p>
+                <p>وده الفرق بين إنك تعمل برنامج “شكله Safe”</p>
+                <p>وإنك تعمل برنامج فعلاً Safe على الماكينة فعلا.</p>
+              </div>
+            </details>
+
+            <details class="article-card" lang="ar" dir="rtl">
+              <summary>
+                <img
+                  src="public/articles/tool-failure-materials.jpg"
+                  alt="End Mill متضررة أمام ماكينة CNC"
+                  loading="lazy"
+                />
+                <div class="article-preview">
+                  <span class="article-category">Tooling &amp; Materials</span>
+                  <h3>الـ Insert أو الـ End Mill انفجرت وانت شغال؟</h3>
+                  <p>فهم تآكل العدة وسلوك الخامات يساعد في بناء استراتيجية تشغيل تقلل Tool Failure وتحسن الاستقرار.</p>
+                  <span class="article-read-link">Read the article <span aria-hidden="true">↗</span></span>
+                </div>
+              </summary>
+              <div class="article-content">
+                <p>الـ Insert أو الـ End Mill انفجرت وانت شغال؟</p>
+                <p>حابب اشارك معاكم ريبورت قصير عن الـ Tool Failure المجرد بالنظر وننزل للمستوى الذري والتركيب البلوري</p>
+                <p>الكسر المفاجئ للعدة (Catastrophic Failure) مش مجرد خسارة في ثمن الـ Insert أو الـ End Mill.</p>
+                <p>كمبرمجين ومسؤولي إنتاج، إحنا عارفين إن التكلفة الحقيقية غالبًا بتكون أكبر بكتير:</p>
+                <ul>
+                  <li>توقف الماكينة (Downtime).</li>
+                  <li>احتمالية تخريد الشغلة (Scrapping).</li>
+                  <li>ضرر مباشر للماكينه (Spindle Damage).</li>
+                </ul>
+                <p>الغالبية العظمى من الفنيين والمبرمجين عندهم اعتقاد تام إن الحل المباشر لكسر العدة هو تقليل التغذية (Feed) أو سرعة القطع (Cutting Speed).</p>
+                <p>لكن ده مش دايمًا الحل الصحيح، خصوصًا فـ تشغيل الـ Exotic Materials.</p>
+                <p>علشان نفهم السبب، لازم ننزل لمستوى الذرات والتركيب البلوري (Microstructural Level).</p>
+                <p>خامات زي Inconel و Stainless Steel عندها تركيب بلوري من نوع FCC (Face-Centered Cubic).</p>
+                <p>التركيب بيدي المادة قدرة عالية على امتصاص الطاقة لكن في الوقت نفسه بيسبب مشكلتين من أهم أسباب تدمير العدة.</p>
+                <p>1- الخلع البلوري والتصلد الانفعالي (Dislocations &amp; Work Hardening)</p>
+                <p>مع بداية دخول العدة في المعدن، بيحصل للذرات إجهادات وضغوط عالية جدًا، فتبدأ المستويات البلورية في الانزلاق وبتتراكم اعداد كبيره من الخلع البلوري (Dislocations) ف المستويات اللي بعدها</p>
+                <p>التراكم دا بيعمل تصلد للسطح الجديد بشكل كبير فبيخليه أكثر مقاومة للقطع</p>
+                <p>ولو كانت التغذية أو عمق القطع في "الوش" اللي بعده اقل بدل ما العدة تقطع المعدن هتبدأ تنزلق فوق السطح المتصلد "العدة تتلم".</p>
+                <p>2- ضعف التوصيل الحراري (Low Thermal Conductivity)</p>
+                <p>بسبب طبيعة التركيب البلوري، الحرارة مش بتتتقل بكفاءة إلى الرايش (Chips)، علشان كدا بتفضل معظم الحرارة مركزة عند منطقة القطع.</p>
+                <p>وفي بعض الحالات بتعدى درجة الحرارة 1000°C، و بيكون تركيزها كله عند حد القطع (Cutting Edge)، ودا اللي بيخلي العده بالبلدى "تتلم" و يحصلها فيلير.</p>
+                <p>برمجة الـ CNC مش مجرد تجهيز Toolpaths على برنامج CAM المبرمج أو الـ CNC Specialist الناجح هو اللي يفهم علم المواد ويقرأ شكل التآكل ويحلل سلوك المعدن بعدها يبنى استراتيجية تشغيل تناسب:</p>
+                <ul>
+                  <li>الـ Grade بتاع العده.</li>
+                  <li>نوع الماتريال.</li>
+                  <li>نوع العملية نفسها (Operation).</li>
+                </ul>
+                <p>وقتها بس تقدر تقلل الـ Tool Failure و تطول عمر العدة وتحقيق تشغيل أكثر Stability.</p>
+              </div>
+            </details>
+
+            <details class="article-card" lang="ar" dir="rtl">
+              <summary>
+                <img
+                  src="public/articles/ai-manufacturing.jpg"
+                  alt="تصميم بصري ليد تحمل تمثيلًا رقميًا للذكاء الاصطناعي"
+                  loading="lazy"
+                />
+                <div class="article-preview">
+                  <span class="article-category">AI &amp; Manufacturing</span>
+                  <h3>الـ AI ممكن يقترح عليك استراتيجية تشغيل مثالية على الشاشة بس هل هيحس بـ "رعشة" الماكينة وهي شغالة؟</h3>
+                  <p>الذكاء الاصطناعي يساعد في تسريع العمل، لكنه لا يستبدل خبرة المشغل والمراجعة العلمية في بيئة التصنيع.</p>
+                  <span class="article-read-link">Read the article <span aria-hidden="true">↗</span></span>
+                </div>
+              </summary>
+              <div class="article-content">
+                <p>الـ AI ممكن يقترح عليك استراتيجية تشغيل مثالية على الشاشة بس هل هيحس بـ "رعشة" الماكينة وهي شغالة؟</p>
+                <p>محدش يقدر ينكر إن الـ AI بقى حرفيا دراعنا اليمين في حاجات كتير بيساعدنا كتير ويوفر وقت كبير كان بيروح في التفاصيل البسيطه اللي كانت حرفيا بتحرق اغلب وقتنا لكن لما بنيجي لـ للواقع وبيئة التصنيع المعادلة بتتغير تماماً وبتظهر فجوة ضخمة بين الكلام النظري والواقع الفعلي لسببين:</p>
+                <p>1️⃣ مفيش حس الفيزيائي ولا واقعى:</p>
+                <ul>
+                  <li>❌ مش هيحس باهتزاز الماكينة (Chatter) وهي شغالة ويقولك هدي التغذية شوية.</li>
+                  <li>❌ مش هيقدر يقيم تآكل العدة الفعلي (Tool Wear) على خامة معينة تحت ظروف تشغيل حرجة.</li>
+                  <li>❌ مش هيعرف يوازن بدقة بين تقليل الـ Cycle Time والحفاظ على جودة السطح (Surface Finish) برة الكتالوجات المثالية.</li>
+                </ul>
+                <p>2️⃣ الـ AI "مُجمِّع" بيانات وليس مصدر علمي (وهنا الأهم):</p>
+                <p>الذكاء الاصطناعي ما بيفكرش، هو بيحلل البيانات اللي قدامه سواء كانت صح او غلط واللي اتدرب عليها بس عشان كده لا غنى أبداً عن الكتب والمراجع الهندسية المعتمدة.</p>
+                <p>الـ AI ممكن يبروز لك معلومة شكلها منسق جداً بس علمياً "مش دقيقة" أو منقولة من مصدر غير موثوق المرجع الهندسي وجداول التصنيع القياسية هي الأساس الثابت اللي بنرجع له عشان نأمن شغلنا وحساباتنا قبل ما نلمس الماكينة.</p>
+                <p>خلاصة التجربة:</p>
+                <p>الذكاء الاصطناعي "مساعد ذكي وممتاز" يسرّع خطواتك، بس مش بديل لخبرتك وعينك اللي شايفه الدنيا بتمشي ازاي ولا بديل للمرجع الهندسي الإشراف البشري والمراجعة العلمية مش رفاهية دي ضرورة عشان نضمن إن الشغل يطلع يتنفذ على الماكينة بجد وأمان، مش مجرد نظريات على الشاشة.</p>
+              </div>
+            </details>
+
+            <details class="article-card" lang="ar" dir="rtl">
+              <summary>
+                <img
+                  src="public/articles/cycle-time-optimization.jpg"
+                  alt="محاكاة لمسار أداة داخل برنامج CAM"
+                  loading="lazy"
+                />
+                <div class="article-preview">
+                  <span class="article-category">Process Optimization</span>
+                  <h3>سرعة الماكينة مش دايمًا معناها إن التشغيل بقى أحسن ودي نقطة ناس كتير بتفوتها</h3>
+                  <p>التحسين الحقيقي يوازن بين الإنتاجية وعمر العدة واستقرار العملية والتكلفة النهائية.</p>
+                  <span class="article-read-link">Read the article <span aria-hidden="true">↗</span></span>
+                </div>
+              </summary>
+              <div class="article-content">
+                <p>سرعة الماكينة مش دايمًا معناها إن التشغيل بقى أحسن ودي نقطة ناس كتير بتفوتها</p>
+                <p>في مجال الـ CNC خصوصًا مع الـ 4/5-Axis والـ High Precision Machining، فيه فكرة منتشرة إن أقل Cycle Time = أعلى كفاءة.</p>
+                <p>بس عمليًا الموضوع أعقد من كده بكتير.</p>
+                <p>لأنك أحيانًا توفر دقيقتين في التشغيل…<br />وتخسر أضعافهم في:</p>
+                <ul>
+                  <li>Tool Wear</li>
+                  <li>تغيير Inserts</li>
+                  <li>إعادة ضبط الـ Offsets</li>
+                  <li>Downtime</li>
+                  <li>وعدم استقرار العملية نفسها</li>
+                </ul>
+                <p>وده بيبان جدًا لما نبص على معادلة Taylor لعمر العدة، اللي بتوضح إن زيادة بسيطة في الـ Cutting Speed ممكن تقلل عمر العدة بشكل كبير جدًا.</p>
+                <p>يعني فكرة إنك “تجري” بالماكينة طول الوقت مش دايمًا القرار الصح اقتصاديًا أو هندسيًا.</p>
+                <p>الفرق الحقيقي بيبان هنا بين مجرد تشغيل سريع…<br />وبين Process Optimization حقيقي.</p>
+                <p>الموضوع مش إنك تزود الـ Feedrate وخلاص،<br />الموضوع إنك توصل لأفضل توازن بين:</p>
+                <ul>
+                  <li>الإنتاجية</li>
+                  <li>عمر العدة</li>
+                  <li>استقرار العملية</li>
+                  <li>والتكلفة النهائية للقطعة</li>
+                </ul>
+                <p>وده اللي يخلي استراتيجيات زي الـ High-Efficiency Milling مهمة جدًا.</p>
+                <p>بدل ما تعتمد على Radial Engagement كبير يضغط العدة حراريًا وميكانيكيًا،<br />تستخدم:</p>
+                <ul>
+                  <li>Axial Depth أكبر</li>
+                  <li>Stepover أصغر</li>
+                  <li>Tool Load ثابت</li>
+                </ul>
+                <p>فتحقق إزالة خامة محترمة مع استقرار وعمر عدة أفضل.</p>
+                <p>ونفس الكلام في الخامات الصعبة زي:</p>
+                <ul>
+                  <li>Titanium</li>
+                  <li>Stainless Steel</li>
+                  <li>Super Alloys</li>
+                </ul>
+                <p>في الحالات دي، التحكم الحراري، التبريد الصح، وثبات الـ Chip Load أهم بكتير من مجرد أرقام RPM أعلى.</p>
+                <p>في الآخر…<br />البرمجة مش مجرد Toolpath سريع أو Simulation شكله حلو.</p>
+                <p>البرمجة الحقيقية هي إنك تبص للعملية كلها كـ System:</p>
+                <p>Machine + Tooling + Material + Cycle Time + Cost</p>
+                <p>علشان تطلع بأعلى استقرار وجودة وإنتاجية… مش مجرد رقم أقل في زمن التشغيل.</p>
+              </div>
+            </details>
+
+            <details class="article-card" lang="en" dir="ltr">
+              <summary>
+                <img
+                  src="public/articles/surface-finish.jpg"
+                  alt="A precision-turned component with a reflective surface inside a CNC lathe"
+                  loading="lazy"
+                />
+                <div class="article-preview">
+                  <span class="article-category">Precision Machining</span>
+                  <h3>The Importance of Surface Finish in Precision Machining</h3>
+                  <p>Surface roughness is an engineering requirement that affects component performance, longevity, and function.</p>
+                  <span class="article-read-link">Read the article <span aria-hidden="true">↗</span></span>
+                </div>
+              </summary>
+              <div class="article-content">
+                <p>In precision machining and CNC turning, the quality of a component is defined by more than just its dimensional tolerances. The surface finish, or surface roughness, is a critical engineering requirement that directly impacts the component's performance, longevity, and functionality.</p>
+                <p>The turned component shown demonstrates a high-quality finish achieved through optimized finishing parameters. The surface exhibits a highly reflective, consistent luster with minimal visible tool marks. This level of smoothness corresponds to an estimated average roughness (R_a) of 0.8 to 1.6 micrometers (32 to 63 microinches), classifying it within the N6 to N7 grades under international ISO standards.</p>
+                <p>Engineering the Ideal Surface Finish</p>
+                <p>Achieving this sub-micron level of surface quality requires a precise balance of cutting parameters and tool geometry:</p>
+                <ul>
+                  <li>Feed Rate Control: A low feed rate is essential to minimize the peak-to-valley height of the theoretical scallops left by the cutting tool.</li>
+                  <li>Cutting Speed (V_c): Operating at higher cutting speeds prevents the formation of a Built-Up Edge (BUE) on the insert, ensuring a clean shear and a smoother profile.</li>
+                  <li>Insert Nose Radius (r_\epsilon): Utilizing a correct nose radius is vital. A larger nose radius, when paired with a fine feed rate, significantly improves the theoretical surface finish via the wiping effect.</li>
+                  <li>Chip Control and Lubrication: Proper application of high-pressure coolant reduces thermal friction and flushes chips away instantly, preventing them from recutting and scratching the finished surface.</li>
+                </ul>
+                <p>Functional Roles of Surface Roughness</p>
+                <p>In engineering applications, surface finish is rarely just aesthetic. Controlling the R_a value is mandatory for parts subjected to high stress or mechanical interaction.</p>
+                <p>Smoother surfaces drastically reduce friction, minimize wear on mating parts, and eliminate micro-stress concentrators, which significantly enhances the fatigue life of the component.</p>
+                <p>Furthermore, in hydraulic, pneumatic, or high-pressure oilfield applications, this level of finish is crucial for ensuring proper metal-to-metal sealing and preventing fluid leaks.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer>
@@ -2505,6 +2930,7 @@ G1 X83.545 Z118.5 F.2</pre>
       const processSection = main.querySelector('#process')
       const experienceSection = main.querySelector('#experience')
       const certificationsSection = main.querySelector('#certifications')
+      const articlesSection = main.querySelector('#articles')
       const contactSection = main.querySelector('#contact')
 
       heroSection.append(statsSection)
@@ -2531,6 +2957,7 @@ G1 X83.545 Z118.5 F.2</pre>
         processSection,
         experienceSection,
         certificationsSection,
+        articlesSection,
         contactSection,
       )
 
@@ -2552,6 +2979,7 @@ G1 X83.545 Z118.5 F.2</pre>
         Videos: 'الفيديوهات',
         Experience: 'الخبرة العملية',
         Certifications: 'الشهادات',
+        Articles: 'المقالات',
         Contact: 'التواصل',
         'Request CV': 'طلب السيرة الذاتية',
         'Precision in Every Process': 'الدقة في كل خطوة',
@@ -2644,6 +3072,17 @@ G1 X83.545 Z118.5 F.2</pre>
         'Featured work': 'أعمال مختارة',
         'Machining projects that combine geometry, tooling, and execution.':
           'مشاريع تشغيل تجمع بين هندسة الأشكال واختيار الأدوات والتنفيذ.',
+        'Articles & Writing': 'مقالات وكتابات',
+        'Lessons and reflections from real production work.':
+          'دروس وتأملات من واقع العمل في الإنتاج.',
+        'Practical reflections on CNC machining, manufacturing, and the decisions we make at work.':
+          'تأملات عملية حول تشغيل CNC والتصنيع والقرارات التي نتخذها في العمل.',
+        'Manufacturing mindset': 'عقلية التصنيع',
+        'Tooling & Materials': 'الأدوات والخامات',
+        'AI & Manufacturing': 'الذكاء الاصطناعي والتصنيع',
+        'Process Optimization': 'تحسين العمليات',
+        'Precision Machining': 'التشغيل الدقيق',
+        'Read the article': 'اقرأ المقال',
         'From the workshop': 'من ورشة العمل',
         'CNC machining in action.': 'تشغيل CNC أثناء العمل.',
         'Short clips showing precision setups, machining operations, and real production environments.':
